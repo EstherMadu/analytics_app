@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics | FieldIQ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+<h2>Analytics Dashboard</h2>
+
+<p><strong>Total Reports:</strong> {{ total_reports }}</p>
+<p><strong>Reports Today:</strong> {{ reports_today }}</p>
+<p><strong>Reports With Photos:</strong> {{ reports_with_photos }}</p>
+
+<h3>Reports by User</h3>
+<ul>
+    {% for item in reports_by_user %}
+        <li>{{ item.user__username }} – {{ item.total }}</li>
+    {% endfor %}
+</ul>
+
+<h3>Recent Reports</h3>
+<ul>
+    {% for report in recent_reports %}
+        <li>{{ report.title }} – {{ report.created_at }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'submit' %}">Submit New Report</a>
+
+</body>
+</html>
